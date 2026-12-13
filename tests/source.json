@@ -1,0 +1,202 @@
+[
+  {
+    "species": "oak",
+    "seed": 0,
+    "points": 1500,
+    "branches": 4700,
+    "clusters": 134,
+    "leaves": 19061,
+    "hash": "115064d7d5dad1708a62b141be3036f9ef7d8b0fd21d1825379ca0fb96764f7c",
+    "leafHash": "1654ddc45ecabc8642719abf63db402640f58d4621fd06785afb8db508b516a8"
+  },
+  {
+    "species": "linden",
+    "seed": 0,
+    "points": 942,
+    "branches": 2960,
+    "clusters": 75,
+    "leaves": 10974,
+    "hash": "f7fbcd483258ca7435c949da2c4ababb0c2c0a0547bba5b6192e646ac4ca163f",
+    "leafHash": "59a4f2d2471b12785fc14673fb651b197caa1614f7b03f57f8fc5603771f5420"
+  },
+  {
+    "species": "poplar",
+    "seed": 0,
+    "points": 675,
+    "branches": 1916,
+    "clusters": 100,
+    "leaves": 8180,
+    "hash": "d745d1e0ddaf52b4e0dc85bab9f4379ca7f1d3048948b3ad8ced120400199d2f",
+    "leafHash": "838b4a70f9e5d2b1fb7cda60dedebc32d07d1b5f8b18837129b46e454d9f01af"
+  },
+  {
+    "species": "spread",
+    "seed": 0,
+    "points": 791,
+    "branches": 2492,
+    "clusters": 196,
+    "leaves": 7133,
+    "hash": "42d875690f4cd2f08d7c8b5fb3879126da6426bf3627c0cc764f721d5e678564",
+    "leafHash": "691ed8cf1a4a9b13badf03c77281a16ff680ba89e4d07267cbd763fce760cfdc"
+  },
+  {
+    "species": "birch",
+    "seed": 0,
+    "points": 676,
+    "branches": 2192,
+    "clusters": 28,
+    "leaves": 9680,
+    "hash": "bf9f567f161e70c7cf899a027621247ae41b1cc1e978739f1fb2ea19bef80a47",
+    "leafHash": "52d5bfa5a78ba21479a07e37db7e98b582ee0220bed4b20f6c73ad1c9fe0d882"
+  },
+  {
+    "species": "pine",
+    "seed": 0,
+    "points": 1095,
+    "branches": 2800,
+    "clusters": 467,
+    "leaves": 13761,
+    "hash": "7f41b2dea6cf4fc079384bc87582fc9ff02b0b18e9b9db6cf7a611cb4b899e6c",
+    "leafHash": "22d644111b38f2c4080ca1c949592b78ae5d204b1465b309fcc43c1c801bcab7"
+  },
+  {
+    "species": "fir",
+    "seed": 0,
+    "points": 1198,
+    "branches": 2914,
+    "clusters": 99,
+    "leaves": 12868,
+    "hash": "274d966c8a47fb5a485a73318288c65f0d90dd251d885acaf7357d8dc4f20e99",
+    "leafHash": "ae22a35140d0d7c476ece3b3f0f73b362aa064272cac2ebcc66f7aaad6661e01"
+  },
+  {
+    "species": "autumn",
+    "seed": 0,
+    "points": 1164,
+    "branches": 3658,
+    "clusters": 150,
+    "leaves": 13930,
+    "hash": "bf1fec632fe7d81186b949df6266df41fd4f9dfa963957e039d8b295256866e2",
+    "leafHash": "c722151e6cb67a1849c09df128f4954fb8da12481237ff01e4f0bafffce7be5b"
+  },
+  {
+    "species": "faded",
+    "seed": 0,
+    "points": 668,
+    "branches": 2433,
+    "clusters": 127,
+    "leaves": 8747,
+    "hash": "8c895c2175031775f63a840dde67afef08fb779ac074afad6a49c7f3b7ec65d2",
+    "leafHash": "a7b72d6377b6a6f7cef2595961fb02861f8bd86204961e1253a7ad398d316553"
+  },
+  {
+    "species": "gold",
+    "seed": 0,
+    "points": 1006,
+    "branches": 3255,
+    "clusters": 128,
+    "leaves": 12699,
+    "hash": "bbc5fdab3b45d83a40ceb8c6c21d4ce558d9fa088427fbd095df95ef1a970c38",
+    "leafHash": "b9d79613dd91f509e82704e8c4a2ed29bf98ff9c8d95dd92e9c3cd19ef56d45f"
+  },
+  {
+    "species": "lean",
+    "seed": 0,
+    "points": 675,
+    "branches": 2218,
+    "clusters": 70,
+    "leaves": 8218,
+    "hash": "d477ffd672e78462f9b2ea3b9792e424cf40d23ced629d9ae9d6078e1ac98655",
+    "leafHash": "5c5e855a1615bf4555b681586399242d4ed366f9723f530bc90fff892dff5d25"
+  },
+  {
+    "species": "teal",
+    "seed": 0,
+    "points": 1108,
+    "branches": 3556,
+    "clusters": 160,
+    "leaves": 13653,
+    "hash": "685f99e2aadf1933121c860262fd1d134135e41a153d07967aefc0357de0ee19",
+    "leafHash": "3a093ad20f9c4a9c855cb855f61c02be4c385aaff15fb9338a7507f44903176e"
+  },
+  {
+    "species": "rust",
+    "seed": 0,
+    "points": 747,
+    "branches": 2329,
+    "clusters": 60,
+    "leaves": 8545,
+    "hash": "574fd0531802fd90021f28a8237847947896e66deb82bfe5a77125fdf68db50e",
+    "leafHash": "fddeec0a12165d5f88d6b0745b79ad6038eb516f581d4ba90c077960c4c24ea5"
+  },
+  {
+    "species": "hero",
+    "seed": 0,
+    "points": 2230,
+    "branches": 6432,
+    "clusters": 571,
+    "leaves": 26518,
+    "hash": "01402e6a036ac33ed1128d24f12a6d1b3beaab90db00e9b9440f3db7a6c11425",
+    "leafHash": "1db19929fec867d25adbb54ebc56bb2fb93eb993bb8f6a7504cc1815be5f919b"
+  },
+  {
+    "species": "shrub",
+    "seed": 0,
+    "points": 675,
+    "branches": 1700,
+    "clusters": 9,
+    "leaves": 8008,
+    "hash": "8210a0d5ec8adb4df5d9322d46e638003c25e421d430ee21b4302983dd33f8b2",
+    "leafHash": "5fa8aa682c2bcfe6df787518862c3413eff8fcd09bda3cb5b040e979f4576269"
+  },
+  {
+    "species": "shrubDry",
+    "seed": 0,
+    "points": 675,
+    "branches": 1178,
+    "clusters": 9,
+    "leaves": 5635,
+    "hash": "bc44d97ece525ef5a02d2877ea529c6f96d7f05d61ff965715a78402bb43bc57",
+    "leafHash": "10d34e72b2b72132c476d7833b8c1558ae03deec0d5efea943b973270723adc6"
+  },
+  {
+    "species": "oak",
+    "seed": 3,
+    "points": 1500,
+    "branches": 4924,
+    "clusters": 108,
+    "leaves": 19662,
+    "hash": "47ff673ae156e85191e9b2eb0f367ed92f611e5fd5be6ce31b8e4bb6a1db3fea",
+    "leafHash": "742b5c7961e03d44abb562584ea1c1ec1f5a00140917b1b7777bbd94daee0a73"
+  },
+  {
+    "species": "hero",
+    "seed": 3,
+    "points": 2230,
+    "branches": 6496,
+    "clusters": 483,
+    "leaves": 24312,
+    "hash": "8c0a2e37b6c204c7427dbaa6432abeb3c6a54ec78c10802ea90c8b12380aa6bd",
+    "leafHash": "51f7cf0beec8110b3e717feecb2bc39daaa5bea1f7eae8e5011141cc4d6d2723"
+  },
+  {
+    "species": "pine",
+    "seed": 3,
+    "points": 1095,
+    "branches": 2503,
+    "clusters": 91,
+    "leaves": 10275,
+    "hash": "65613b11c549c8846778ac26edde43e4a69e5a39fd78f34c39fd2fdfd4a2a5f7",
+    "leafHash": "012088a65092fd30e46b2406700a2c5a25ba6b7b506b1ff343c39884aa342c13"
+  },
+  {
+    "species": "shrubDry",
+    "seed": 3,
+    "points": 675,
+    "branches": 1211,
+    "clusters": 12,
+    "leaves": 5728,
+    "hash": "ceb9257d1534026bba23a7dfa2c523d5a22fdb1f57fe97309f35fde2408aba37",
+    "leafHash": "c2a997ba428d5a99bc82bdad2c27839e12208cfc3858f49343cfb9ca7093c02e"
+  }
+]

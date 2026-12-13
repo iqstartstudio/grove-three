@@ -1,0 +1,322 @@
+#meadow {
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(#a3d6eb, #dff0e5 43%, #fdf4d5 63%);
+}
+#landscape {
+  inset: 0;
+  touch-action: none;
+}
+.landControls {
+  right: var(--edge);
+  width: 250px;
+  background: #fffff9ee;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  overflow: auto;
+  max-height: calc(100% - 2 * var(--edge));
+  z-index: 2;
+}
+#fieldToggle {
+  width: 100%;
+  padding: 16px 17px;
+  font-size: 14px;
+  font-weight: 760;
+  justify-content: start;
+}
+#fieldPanel fieldset {
+  padding: 17px 18px;
+}
+#fieldPanel label + label {
+  margin-top: 14px;
+}
+#fieldPanel label span {
+  display: flex;
+  gap: 6px;
+}
+#fieldPanel select,
+#landSeed {
+  width: 103px;
+  font-size: 13px;
+  background: white;
+  color: var(--ink);
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+#landSeed {
+  width: 65px;
+  cursor: text;
+  font: 500 13px var(--mono);
+}
+#newSeed {
+  background: #deebe1;
+  width: 32px;
+  height: 32px;
+}
+#exportTree {
+  display: block;
+  margin: 14px auto;
+  padding: 10px 20px;
+  color: white;
+  background: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+}
+#levelStats {
+  font: 500 10px var(--mono);
+  text-align: center;
+  color: var(--muted);
+  padding: 0 5px 14px;
+}
+#drawStats {
+  border-top: 1px solid var(--line);
+  font: 500 11px var(--mono);
+  color: var(--muted);
+  padding: 14px 16px;
+  text-align: center;
+}
+.landDock {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+}
+.landDock nav {
+  margin: 0;
+  white-space: nowrap;
+}
+.landDock .timeline {
+  margin: 0;
+  width: 350px;
+  padding: 8px;
+  gap: 10px;
+  box-shadow: var(--shadow);
+}
+#fieldPlay {
+  width: 34px;
+  height: 34px;
+  color: white;
+  background: var(--ink);
+  flex-shrink: 0;
+}
+#fieldPlay svg {
+  width: 16px;
+}
+#fieldGust {
+  font-size: 12px;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  gap: 5px;
+  padding: 6px 5px 6px 10px;
+}
+#fieldSeconds {
+  min-width: 52px;
+  text-align: right;
+}
+#fieldTime {
+  flex: 1;
+  margin: 0;
+  min-width: 40px;
+}
+#home:not([hidden]) ~ button {
+  margin-left: 0;
+}
+@media (max-width: 980px), (max-height: 690px) {
+  .landControls:has([aria-expanded='false']) {
+    width: max-content;
+    border-radius: 11px;
+  }
+  #fieldToggle {
+    padding: 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .landDock {
+    flex-direction: column;
+    bottom: 15px;
+    gap: 6px;
+  }
+  .landDock nav {
+    width: 100%;
+    justify-content: space-evenly;
+  }
+  .landDock .timeline {
+    max-width: calc(100vw - 24px);
+    padding: 6px;
+  }
+
+  #fieldToggle {
+    gap: 6px;
+    padding: 10px;
+  }
+  header:has(#home:not([hidden])) {
+    gap: 5px;
+    justify-content: space-between;
+  }
+  header:has(#home:not([hidden])) .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  header:has(#home:not([hidden])) button {
+    padding: 7px;
+    font-size: 11px;
+  }
+  header:has(#home:not([hidden])) button svg {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  #fieldToggle .chevron {
+    display: none;
+  }
+  .landDock nav button {
+    padding: 0 7px;
+    gap: 4px;
+  }
+}
+@media (max-height: 520px) {
+  .landDock {
+    bottom: 8px;
+  }
+  .landDock nav button {
+    height: 30px;
+  }
+  .landDock .timeline {
+    padding: 4px 7px;
+  }
+  .landControls {
+    top: 12px;
+  }
+}
+
+.landControls {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  max-height: calc(100% - 112px);
+  scrollbar-width: thin;
+}
+.landControls:has([aria-expanded='false']) {
+  width: max-content;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px #1734461c;
+}
+#fieldToggle {
+  background: #fffffa;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  gap: 12px;
+  font-size: 13px;
+  padding: 13px 16px;
+}
+#fieldPanel details {
+  border-top: 1px solid var(--line);
+}
+#fieldPanel details[open] {
+  background: #e8f0e5aa;
+}
+#fieldPanel summary {
+  padding: 12px 18px;
+}
+#fieldPanel label + label {
+  margin-top: 11px;
+}
+#fieldPanel fieldset {
+  padding: 13px 18px;
+}
+#landTitle,
+.landTag {
+  display: none;
+}
+body:has(#meadow:not([hidden])) header .label {
+  display: none;
+}
+body:has(#meadow:not([hidden])) #landTitle {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.6px;
+  margin: 0;
+}
+body:has(#meadow:not([hidden])) .landTag {
+  display: block;
+  color: #934321;
+  background: #f5e8da;
+  font: 500 11px var(--mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 5px;
+  margin-right: -9px;
+}
+@media (max-width: 700px) {
+  body:has(#meadow:not([hidden])) .landTag {
+    display: none;
+  }
+  body:has(#meadow:not([hidden])) #landTitle {
+    font-size: 14px;
+  }
+  .landControls {
+    top: 12px;
+    right: 12px;
+    max-height: calc(100% - 144px);
+  }
+  #fieldToggle {
+    padding: 10px 12px;
+    gap: 6px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 395px) {
+  body:has(#meadow:not([hidden])) #landTitle {
+    font-size: 12px;
+  }
+  #lab {
+    padding-inline: 8px;
+    font-size: 11px;
+  }
+  #lab svg {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  body:has(#meadow:not([hidden])) #landTitle {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .landControls {
+    max-height: calc(100% - 28px);
+  }
+}
+@media (max-width: 850px) {
+  .landDock {
+    flex-direction: column;
+    bottom: 15px;
+    gap: 6px;
+  }
+  .landDock nav {
+    width: 100%;
+    justify-content: space-evenly;
+  }
+  .landDock nav button {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 460px) {
+  .landDock nav button svg {
+    display: none;
+  }
+  .landDock nav button {
+    padding-inline: 7px;
+  }
+}
