@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grove · Hillside meadow</title>
+    <link rel="icon" href="./mark.svg" />
+    <script type="module" crossorigin src="./assets/index-CoXc0-EK.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-B6OdZsJI.js">
+    <link rel="modulepreload" crossorigin href="./assets/export-BDuwEkfu.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BP4C4Yga.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img width="38" height="38" src="./mark.svg" alt="" />Grove</div>
+      <span class="divider"></span><span class="label">Scene Lab</span>
+      <span class="landTag">Phase 09</span>
+      <h1 id="landTitle">Hillside meadow</h1>
+      <button id="home" class="outline" hidden>
+        <svg viewBox="0 0 24 24"><path d="M3 20h18M4 16l6-9 4 6 3-4 4 7M5 6h2" /></svg>Meadow
+      </button>
+      <button id="lab" class="outline">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5" /></svg>Tree inspector
+      </button>
+      <button id="back" class="outline" hidden>
+        <svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18" /></svg>Species sheet
+      </button>
+      <button id="reference" class="outline" hidden>
+        <svg viewBox="0 0 24 24"><path d="M8 18C-1 9 13 5 20 4c-1 8-1 18-12 14ZM3 22l12-12" /></svg>Compare
+      </button>
+      <a href="https://github.com/iqstartstudio/grove-three" target="_blank" rel="noopener"
+        >Source
+        <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11" /></svg>
+      </a>
+    </header>
+    <section id="meadow" aria-labelledby="landTitle">
+      <canvas id="landscape" aria-label="Hillside meadow in 3D. Drag to orbit and scroll to zoom."></canvas>
+      <div class="landControls">
+        <button id="fieldToggle" aria-expanded="false" aria-controls="fieldPanel">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h2m4 0h12" />
+            <circle cx="12" cy="6" r="2" />
+            <circle cx="17" cy="12" r="2" />
+            <circle cx="7" cy="18" r="2" />
+          </svg>
+          Meadow controls
+          <svg class="chevron" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></svg>
+        </button>
+        <div id="fieldPanel" hidden>
+          <fieldset>
+            <label
+              >Season<select id="season">
+                <option value="summer">Summer</option>
+                <option value="autumn">Autumn</option>
+              </select></label
+            >
+            <label
+              >Forest<select id="stand">
+                <option value="0">Clearing</option>
+                <option value="12">12 trees</option>
+                <option value="40">40 trees</option>
+                <option value="50">50 trees</option>
+              </select></label
+            >
+            <label
+              >Quality<select id="quality">
+                <option value="high">High</option>
+                <option value="balanced">Balanced</option>
+                <option value="low">Low</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset>
+            <label for="landSeed"
+              >Seed<span
+                ><input id="landSeed" type="number" min="0" max="9999" value="42" required />
+                <button type="button" id="newSeed" title="Next seed" aria-label="Next meadow seed">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M3 7h3c5 0 6 10 12 10h3m-4-4 4 4-4 4M3 17h3c2 0 3-1 4-3m4-5c1-2 2-2 4-2h3m-4-4 4 4-4 4"
+                    />
+                  </svg>
+                </button> </span
+            ></label>
+            <label
+              >Grass blades<select id="density">
+                <option value="16000">16,000</option>
+                <option value="32000">32,000</option>
+                <option value="50000" selected>50,000</option>
+              </select></label
+            >
+            <label>Wildflowers<input id="flowers" type="checkbox" checked /></label>
+            <label>Shrubs<input id="bushes" type="checkbox" checked /></label>
+            <label>Dirt path<input id="track" type="checkbox" checked /></label>
+          </fieldset>
+          <fieldset>
+            <label for="breeze"
+              >Wind strength<output id="windPercent" for="breeze"></output
+              ><input id="breeze" type="range" min="0" max="150" value="100"
+            /></label>
+            <label for="direction"
+              >Direction<output id="windAngle" for="direction"></output
+              ><input id="direction" type="range" min="-180" max="180" value="0"
+            /></label>
+          </fieldset>
+          <details id="fxGroup0">
+            <summary>Sky and scenery</summary>
+            <fieldset>
+              <label>Sky gradient<input id="fx-sky" type="checkbox" checked /></label
+              ><label>Sun and glow<input id="fx-sun" type="checkbox" checked /></label
+              ><label>Clouds<input id="fx-clouds" type="checkbox" checked /></label
+              ><label>Distant hills<input id="fx-ridges" type="checkbox" checked /></label
+              ><label>Fence and cloth<input id="fx-fence" type="checkbox" checked /></label
+              ><label>Poles and wires<input id="fx-poles" type="checkbox" checked /></label>
+            </fieldset>
+          </details>
+          <details id="fxGroup1">
+            <summary>Light and shade</summary>
+            <fieldset>
+              <label>Golden rim<input id="fx-rim" type="checkbox" checked /></label
+              ><label>Crown shading<input id="fx-core" type="checkbox" checked /></label
+              ><label>Distance haze<input id="fx-haze" type="checkbox" checked /></label
+              ><label>Sky light wrap<input id="fx-wrap" type="checkbox" checked /></label
+              ><label>Cast shadows<input id="fx-shadows" type="checkbox" checked /></label
+              ><label>Contact shade<input id="fx-contact" type="checkbox" checked /></label
+              ><label>Cloud shadow<input id="fx-band" type="checkbox" checked /></label
+              ><label>Sunbeams<input id="fx-rays" type="checkbox" checked /></label
+              ><label>Dust motes<input id="fx-motes" type="checkbox" checked /></label>
+            </fieldset>
+          </details>
+          <details id="fxGroup2">
+            <summary>Finish</summary>
+            <fieldset>
+              <label>Bloom<input id="fx-bloom" type="checkbox" checked /></label
+              ><label>Near focus blur<input id="fx-focus" type="checkbox" checked /></label
+              ><label>Colour grade<input id="fx-grade" type="checkbox" checked /></label
+              ><label>Film grain<input id="fx-grain" type="checkbox" checked /></label>
+            </fieldset>
+          </details>
+          <button type="button" id="exportTree">Export tree · GLB</button>
+          <div id="drawStats"></div>
+          <div id="levelStats"></div>
+        </div>
+      </div>
+      <div class="landDock">
+        <nav aria-label="Meadow camera">
+          <button data-shot="trail" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M3 20C22 14 3 10 10 4M12 20C27 13 6 10 13 4" /></svg>Trail
+          </button>
+          <button data-shot="low">
+            <svg viewBox="0 0 24 24"><path d="M3 20h18M12 20Q11 8 18 3M8 20Q7 11 3 9M16 20q0-5 5-9" /></svg
+            >Grass level
+          </button>
+          <button data-shot="fence">
+            <svg viewBox="0 0 24 24"><path d="M4 20V5l2-2 2 2v15m8 0V5l2-2 2 2v15M8 8h8M8 15h8" /></svg>Fence
+          </button>
+          <button data-shot="above">
+            <svg viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8ZM2 13l10 5 10-5M2 17l10 5 10-5" /></svg
+            >Overhead
+          </button>
+        </nav>
+        <div class="timeline breeze">
+          <button id="fieldPlay">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" /></svg>
+          </button>
+          <label for="fieldTime">Wind</label>
+          <input
+            id="fieldTime"
+            type="range"
+            min="0"
+            max="24"
+            step=".01"
+            value="4.1"
+            aria-label="Meadow wind time"
+          />
+          <output id="fieldSeconds" for="fieldTime"></output>
+          <button id="fieldGust">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3" /></svg
+            >Gust
+          </button>
+        </div>
+      </div>
+    </section>
+    <section id="sheet" hidden aria-labelledby="sheetTitle" data-mode="models">
+      <div class="sheet-wrap">
+        <div class="sheet-head">
+          <div>
+            <div class="kicker">Phase 06 <i></i> Seed 0</div>
+            <h1 id="sheetTitle">Species sheet <span>16</span></h1>
+          </div>
+          <div class="modes" role="group" aria-label="Sheet display">
+            <button data-mode="models" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5" /></svg>3D
+              models
+            </button>
+            <button data-mode="compare" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="M12 2v20M6 9v6m12-6v6" /></svg
+              >Compare
+            </button>
+            <button data-mode="originals" aria-pressed="false">
+              <svg viewBox="0 0 24 24"><path d="M3 21 16 8M6 18C-1 9 13 5 20 4c-1 8-1 18-12 14Z" /></svg
+              >Originals
+            </button>
+          </div>
+        </div>
+        <div class="sheet-tools">
+          <div class="guide">
+            <svg viewBox="0 0 24 24"><path d="m7 9-4 4 4 4m10-8 4 4-4 4M3 13h18" /></svg>
+            <span id="tips">Drag to rotate all models · Select a species to inspect</span>
+          </div>
+          <div class="angles" role="group" aria-label="Camera for all models">
+            <button data-angle="front" aria-pressed="true">Front</button>
+            <button data-angle="side" aria-pressed="false">Side</button>
+            <button data-angle="top" aria-pressed="false">Top</button>
+          </div>
+          <button id="overview" aria-pressed="false" title="Fit the full sheet on screen">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" />
+              <rect x="9" y="9" width="6" height="6" rx="1" />
+            </svg>
+            <span>Fit all</span>
+          </button>
+        </div>
+        <div id="plates" aria-label="Sixteen species" aria-busy="true">
+          <canvas id="sheet-canvas" aria-hidden="true"></canvas>
+        </div>
+        <footer><span>Code Frames · Source shape</span><span id="sheetStatus" role="status"></span></footer>
+      </div>
+    </section>
+    <main hidden>
+      <canvas
+        id="view"
+        aria-label="3D tree with procedural leaves and bark. Drag to orbit, right-drag to pan and scroll to zoom."
+      ></canvas>
+      <div class="intro">
+        <div class="kicker">Phase 06 <i></i> Wind study</div>
+        <h1 id="title">Study oak</h1>
+        <span class="subtitle" id="summary"></span>
+        <dl class="stats">
+          <dt><i class="branch"></i>Branches</dt>
+          <dd id="branchCount"></dd>
+          <dt><i class="root-dot"></i>Twig leaves</dt>
+          <dd id="leafCount"></dd>
+          <dt><i class="wood-dot"></i>Leaf cards</dt>
+          <dd id="cardCount"></dd>
+        </dl>
+        <section id="trace" aria-label="Wind response over 24 seconds">
+          <div><strong id="response"></strong><span>24 s</span></div>
+          <svg viewBox="0 0 212 78" aria-hidden="true">
+            <path d="M2 74H210M2 40H210M2 6H210" stroke="#1f463329" stroke-width="1" />
+            <path id="slow" stroke="#266858" />
+            <path id="fast" stroke="#d16038" />
+            <line id="cursor" y1="3" y2="74" stroke-width="1.2" />
+            <circle id="marker" r="3.6" fill="#d16038" stroke="#fff" stroke-width="1.4" />
+          </svg>
+          <div class="key"><span>Gust</span><span>Lagged wind</span></div>
+        </section>
+      </div>
+      <aside>
+        <button id="expand" aria-controls="settings" aria-expanded="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6h7m4 0h7M3 12h12m4 0h2M3 18h2m4 0h12" />
+            <circle cx="12" cy="6" r="2" />
+            <circle cx="17" cy="12" r="2" />
+            <circle cx="7" cy="18" r="2" />
+          </svg>
+          Tree controls
+          <svg class="chevron" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6" /></svg>
+        </button>
+        <form id="settings">
+          <fieldset>
+            <label for="species">Species</label
+            ><select id="species"></select>
+            <div class="seed-row">
+              <label for="seed">Seed</label
+              ><span class="stepper">
+                <button type="button" id="minus" aria-label="Previous seed">−</button>
+                <input type="number" value="0" min="0" max="4294967295" id="seed" required />
+                <button type="button" id="plus" aria-label="Next seed">+</button>
+              </span>
+            </div>
+            <label for="profile"
+              >Profile<select id="profile">
+                <option value="balanced">Balanced 3D</option>
+                <option value="source" selected>Source shape</option>
+              </select></label
+            >
+          </fieldset>
+          <fieldset class="wood airflow">
+            <label
+              >Wind preset<select id="preset">
+                <option value="loop">Hillside loop</option>
+                <option value="hillside">Hillside once</option>
+              </select></label
+            >
+            <label for="strength"
+              >Strength<output id="force" for="strength"></output
+              ><input id="strength" type="range" min="0" max="150" value="100" step="1"
+            /></label>
+            <label for="heading"
+              >Direction<output id="angle" for="heading"></output
+              ><input id="heading" type="range" min="-180" max="180" value="0" step="1"
+            /></label>
+            <label>Shed leaves<input id="shed" type="checkbox" checked /></label>
+          </fieldset>
+          <details id="growth">
+            <summary>Growth replay</summary>
+            <div class="timeline">
+              <button type="button" id="play" aria-label="Play growth" title="Play growth">
+                <svg viewBox="0 0 24 24"><path d="M7 4L20 12L7 20Z" fill="currentColor" /></svg>
+              </button>
+              <label for="step">Growth</label>
+              <input id="step" type="range" min="0" max="1" value="1" aria-label="Growth step" />
+              <output for="step" id="progress"></output>
+            </div>
+          </details>
+          <details id="appearance">
+            <summary>Display and lighting</summary>
+            <fieldset class="wood">
+              <label
+                >Display<select id="mode">
+                  <option value="tree">Full tree</option>
+                  <option value="bark">Wood only</option>
+                  <option value="wire">Wireframe</option>
+                  <option value="skeleton">Skeleton</option>
+                </select></label
+              >
+              <label>Leaf colour<select id="ramp"></select></label>
+              <div id="leafPalette" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span
+                ><span></span><span></span>
+              </div>
+              <label for="size"
+                >Leaf size <output id="size-value" for="size"></output>
+                <input type="range" id="size" min="50" max="150" step="1" value="100"
+              /></label>
+              <label for="sun"
+                >Sun angle <output id="sun-value" for="sun"></output>
+                <input type="range" id="sun" min="-180" max="180" step="1" value="-45"
+              /></label>
+              <label>Rim light<input type="checkbox" id="rim" checked /></label>
+              <label>Core shading<input type="checkbox" id="core" checked /></label>
+              <label>Cast shadow<input type="checkbox" id="shadows" checked /></label>
+            </fieldset>
+          </details>
+          <details id="wood">
+            <summary>Trunk and bark</summary>
+            <fieldset class="wood">
+              <label
+                >Bark<select id="bark">
+                  <option value="grey">Grey</option>
+                  <option value="brown">Brown</option>
+                  <option value="birch">Birch</option>
+                  <option value="dark">Dark</option>
+                </select></label
+              >
+              <div id="swatches" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <label for="girth"
+                >Trunk girth <output id="girth-value" for="girth"></output>
+                <input type="range" id="girth" min="1" max="3.5" step=".1" value="1"
+              /></label>
+              <label>Bark detail<input type="checkbox" id="details" checked /></label>
+              <div class="debug-counts">
+                Paths <span id="pathCount"></span> · Roots <span id="rootCount"></span>
+              </div>
+            </fieldset>
+          </details>
+          <details id="debug">
+            <summary>Debug layers</summary>
+            <fieldset>
+              <label><i class="branch"></i>Branches<input id="branches" type="checkbox" checked /></label>
+              <label><i class="attractor"></i>Attractors<input id="points" type="checkbox" /></label>
+              <label class="nested">Remaining only<input id="remaining" type="checkbox" /></label>
+              <label><i class="crown"></i>Crown envelope<input id="envelope" type="checkbox" /></label>
+              <label><i class="pivot"></i>Cluster pivots<input id="pivots" type="checkbox" /></label>
+              <div class="debug-counts">
+                Attractors <span id="pointCount"></span> · Clusters <span id="clusterCount"></span>
+              </div>
+            </fieldset>
+          </details>
+          <fieldset>
+            <label>Ground grid<input id="grid" type="checkbox" checked /></label>
+            <label>Auto-rotate<input id="spin" type="checkbox" /></label>
+          </fieldset>
+          <button class="reset" type="reset">
+            <svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" /></svg>Reset scene
+          </button>
+        </form>
+      </aside>
+      <div class="camera">
+        <div class="timeline breeze">
+          <button id="windPlay" aria-label="Pause wind" title="Pause wind">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" /></svg>
+          </button>
+          <label for="seek">Wind</label>
+          <input
+            id="seek"
+            type="range"
+            min="0"
+            max="24"
+            step=".01"
+            value="4.1"
+            aria-label="Wind time in seconds"
+          />
+          <output for="seek" id="time"></output>
+          <button id="peak" title="Jump to the strongest gust" aria-label="Jump to the strongest gust">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3" /></svg
+            >Gust
+          </button>
+        </div>
+        <nav aria-label="Camera views">
+          <button data-view="orbit" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12M3 7l9 5 9-5" /></svg>Orbit
+          </button>
+          <button data-view="front" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <rect x="4" y="4" width="16" height="16" rx="2" />
+              <path d="M8 8h8v8H8z" fill="currentColor" stroke="none" /></svg
+            >Front
+          </button>
+          <button data-view="top" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6ZM2 14l10 6 10-6" /></svg>Top
+          </button>
+          <button data-view="trunk" aria-pressed="false" title="Inspect bark and roots">
+            <svg viewBox="0 0 24 24">
+              <circle cx="10" cy="10" r="6.7" />
+              <path d="m15 15 6 6M10 7v6M7 10h6" /></svg
+            >Trunk
+          </button>
+          <span class="divider"></span>
+          <button id="fit" title="Fit model to view" aria-label="Fit model to view">
+            <svg viewBox="0 0 24 24">
+              <path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4" />
+              <circle cx="12" cy="12" r="2.5" />
+            </svg>
+          </button>
+        </nav>
+        <div class="hint">Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Right-drag to pan</div>
+      </div>
+      <div class="metrics">
+        <div class="live"><i></i> WebGL 2</div>
+        <span id="primitives"></span> <b>·</b> <span id="calls"></span> <span id="unit"></span>
+      </div>
+      <div class="scale">1 grid unit = 1 m</div>
+      <p role="alert" hidden>WebGL 2 is unavailable. Enable hardware acceleration or try another browser.</p>
+    </main>
+    <dialog aria-labelledby="ref-title">
+      <button id="close" aria-label="Close reference">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+      </button>
+      <div class="kicker">Code Frames <i></i> Reference</div>
+      <h2 id="ref-title">Study oak</h2>
+      <div class="comparison">
+        <figure>
+          <figcaption>Original · Canvas 2D</figcaption>
+          <div class="plate">
+            <img id="original" alt="Original Canvas 2D rendering" />
+          </div>
+        </figure>
+        <figure id="portrait">
+          <figcaption>Current model · Three.js</figcaption>
+          <div class="plate">
+            <img id="projection" alt="Front projection of the current 3D model" />
+          </div>
+        </figure>
+      </div>
+      <div class="counts"></div>
+    </dialog>
+  </body>
+</html>
